@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrainMeditate</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="top-bar">
+      <div>
+        <p class="small-text">SYSTEM DESIGN DOCUMENT</p>
+        <h1>GrainMeditate</h1>
+        <p>s3997984 — Sihao Wang</p>
+      </div>
+
+      <button id="themeButton" class="small-button" type="button">
+        Change Theme
+      </button>
+    </div>
+
+    <nav>
+      <a href="#scenario">Scenario</a>
+      <a href="#overview">Overview</a>
+      <a href="#framing">Framing</a>
+      <a href="#analysis">UI Research</a>
+      <a href="#prototype">Prototype</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="label">BROWSER AUDIO INSTRUMENT</p>
+        <h2>Slow sound for calm moments</h2>
+        <p>
+          GrainMeditate is a simple sound tool for meditation.
+          The user can make soft sounds and watch the screen move.
+        </p>
+
+        <button id="messageButton" type="button">Give Me a Calm Message</button>
+        <p id="calmMessage" class="message" aria-live="polite">
+          Take a slow breath.
+        </p>
+      </div>
+
+      <div class="floating-visual" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </section>
+
+    <section id="scenario">
+      <p class="label">01 / SCENARIO</p>
+      <h2>Design Scenario</h2>
+
+      <p>
+        This project is a meditation instrument. It should help the user
+        feel calm and focused.
+      </p>
+
+      <p>
+        The sound should be soft and slow. The user does not need music
+        knowledge.
+      </p>
+
+      <p>
+        The main technique is granular synthesis. It cuts a sound into
+        small pieces and makes a new sound texture.
+      </p>
+    </section>
+
+    <section id="overview">
+      <p class="label">02 / OVERVIEW</p>
+      <h2>Project Overview</h2>
+
+      <div class="simple-grid">
+        <button class="info-card open-card" type="button">
+          <strong>Project Idea</strong>
+          <span>
+            A browser instrument using nature and singing bowl sounds.
+          </span>
+        </button>
+
+        <button class="info-card" type="button">
+          <strong>Purpose</strong>
+          <span>
+            Help the user relax, breathe and listen.
+          </span>
+        </button>
+
+        <button class="info-card" type="button">
+          <strong>Value</strong>
+          <span>
+            Easy to use, calm and open to everyone.
+          </span>
+        </button>
+      </div>
+
+      <p class="helper-text">Click the cards to open or close them.</p>
+    </section>
+
+    <section id="framing">
+      <p class="label">03 / FRAMING</p>
+      <h2>Project Framing</h2>
+
+      <div class="two-columns">
+        <article>
+          <h3>Included</h3>
+          <ul>
+            <li>Web Audio API</li>
+            <li>Granular synthesis</li>
+            <li>Nature sounds</li>
+            <li>Simple sliders</li>
+            <li>Slow animation</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Not Included</h3>
+          <ul>
+            <li>Fast beats</li>
+            <li>Loud sounds</li>
+            <li>Music keyboard</li>
+            <li>Too many controls</li>
+            <li>Scores or competition</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="analysis">
+      <p class="label">04 / UI RESEARCH</p>
+      <h2>Interaction Design Analysis</h2>
+
+      <div class="research-list">
+        <article>
+          <button class="research-title" type="button">
+            Ambient Chaos
+            <span>+</span>
+          </button>
+          <div class="research-content">
+            <p>
+              It uses one main slider. This showed me that one control can
+              still make many sound changes.
+            </p>
+            <img src="images/ambient-chaos.png" alt="Ambient Chaos interface">
+          </div>
+        </article>
+
+        <article>
+          <button class="research-title" type="button">
+            Patatap
+            <span>+</span>
+          </button>
+          <div class="research-content">
+            <p>
+              It gives fast sound and visual feedback. My project will also
+              show a clear response when the user interacts.
+            </p>
+            <img src="images/patatap.png" alt="Patatap interface">
+          </div>
+        </article>
+
+        <article>
+          <button class="research-title" type="button">
+            Tone Matrix
+            <span>+</span>
+          </button>
+          <div class="research-content">
+            <p>
+              Its controls also show the sound state. My main circle will
+              change with the sound.
+            </p>
+            <img src="images/tone-matrix.png" alt="Tone Matrix interface">
+          </div>
+        </article>
+
+        <article>
+          <button class="research-title" type="button">
+            Chrome Music Lab Spectrogram
+            <span>+</span>
+          </button>
+          <div class="research-content">
+            <p>
+              It shows sound as moving colour. My project will also use moving
+              light to show the audio.
+            </p>
+            <img src="images/spectrogram.png" alt="Chrome Music Lab Spectrogram">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <p class="label">05 / PROTOTYPE</p>
+      <h2>Interactive Sound Prototype</h2>
+
+      <p>
+        Press Start Sound, move the sliders and try the breathing timer.
+      </p>
+
+      <div class="instrument">
+        <div class="visual-area">
+          <div id="soundCircle" class="sound-circle"></div>
+
+          <div class="sound-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <p id="status" class="sound-status" aria-live="polite">
+          Sound is stopped. Click “Test Sound” first.
+        </p>
+
+        <div class="button-row">
+          <button id="testButton" type="button">Test Sound</button>
+          <button id="startButton" type="button">Start Ambient Sound</button>
+          <button id="randomButton" class="second-button" type="button">
+            Random Sound
+          </button>
+        </div>
+
+        <p class="audio-help">
+          First click <strong>Test Sound</strong>. If you hear a short beep,
+          the browser audio is working.
+        </p>
+
+        <div class="control">
+          <label for="flow">Flow <span id="flowValue">50%</span></label>
+          <input id="flow" type="range" min="0" max="100" value="50">
+        </div>
+
+        <div class="control">
+          <label for="volume">Volume <span id="volumeValue">60%</span></label>
+          <input id="volume" type="range" min="0" max="100" value="60">
+        </div>
+
+        <div class="breathing-box">
+          <h3>Breathing Timer</h3>
+          <div id="breathingCircle" class="breathing-circle">Ready</div>
+          <button id="breathingButton" class="second-button" type="button">
+            Start Breathing
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Sihao Wang</p>
+    <p>
+      <a href="index.html">Home</a> ·
+      <a href="https://github.com/BennyWangsihao" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="community.html">Community of Practice</a>
+    </p>
+  </footer>
+</body>
+</html>
